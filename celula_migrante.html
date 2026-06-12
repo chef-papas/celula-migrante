@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La célula como analogía del migrante</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a18;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1a1a18;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #73726c;
+      margin-bottom: 1.5rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 5px 13px;
+      border-radius: 20px;
+      border: 1px solid #c8c6be;
+      font-size: 12px;
+      cursor: pointer;
+      background: transparent;
+      color: #73726c;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .tab.sel {
+      background: #e8e6e0;
+      color: #1a1a18;
+      border-color: #a8a69e;
+      font-weight: 500;
+    }
+    .tab:hover:not(.sel) { background: #f0ede8; }
+
+    svg { display: block; width: 100%; }
+
+    .org-btn { cursor: pointer; transition: opacity .15s; }
+    .org-btn:hover { opacity: .72; }
+
+    .panel {
+      display: none;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid #dddbd3;
+      background: #fff;
+      margin-top: 1rem;
+    }
+    .panel.active { display: block; }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a18;
+      margin-bottom: 3px;
+    }
+    .panel-sub {
+      font-size: 13px;
+      color: #73726c;
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+    .col2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .col2 { grid-template-columns: 1fr; } }
+    .col2 > div {
+      padding: .85rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+    .fav-box { background: #e1f5ee; border-color: #9fe1cb; }
+    .host-box { background: #faece7; border-color: #f5c4b3; }
+    .col2 strong {
+      font-size: 12px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .fav-box strong { color: #085041; }
+    .host-box strong { color: #712b13; }
+    .col2 p {
+      font-size: 13px;
+      color: #444441;
+      line-height: 1.55;
+    }
+    .hint {
+      font-size: 12px;
+      color: #a8a69e;
+      text-align: center;
+      margin-top: .5rem;
+    }
+    .source {
+      font-size: 11px;
+      color: #a8a69e;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>La célula como analogía del migrante</h1>
+  <p class="subtitle">Haz clic en un organelo o en las pestañas para ver su equivalente en la situación de la población migrante en Chile.</p>
+
+  <div class="tabs" id="tabs">
+    <button class="tab sel" onclick="show('membrana')">Membrana plasmática</button>
+    <button class="tab" onclick="show('nucleo')">Núcleo</button>
+    <button class="tab" onclick="show('mito')">Mitocondria</button>
+    <button class="tab" onclick="show('ribo')">Ribosomas</button>
+    <button class="tab" onclick="show('re')">Ret. endoplasmático</button>
+  </div>
+
+  <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama interactivo de una célula con sus organelos">
+
+    <!-- Célula exterior -->
+    <ellipse cx="300" cy="150" rx="255" ry="130" fill="#e1f5ee" stroke="#1D9E75" stroke-width="1.5"/>
+
+    <!-- Núcleo -->
+    <g class="org-btn" onclick="show('nucleo')">
+      <ellipse cx="285" cy="148" rx="62" ry="48" fill="#9FE1CB" stroke="#0F6E56" stroke-width="1.5"/>
+      <text font-family="-apple-system,sans-serif" font-size="13" font-weight="600" fill="#085041" x="285" y="144" text-anchor="middle" dominant-baseline="central">Núcleo</text>
+      <text font-family="-apple-system,sans-serif" font-size="10" fill="#085041" x="285" y="160" text-anchor="middle">ADN / identidad</text>
+    </g>
+
+    <!-- Mitocondria -->
+    <g class="org-btn" onclick="show('mito')">
+      <ellipse cx="430" cy="105" rx="40" ry="22" fill="#FAC775" stroke="#854F0B" stroke-width="1"/>
+      <text font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#633806" x="430" y="101" text-anchor="middle" dominant-baseline="central">Mitocondria</text>
+      <text font-family="-apple-system,sans-serif" font-size="9" fill="#633806" x="430" y="115" text-anchor="middle">energía / ATP</text>
+    </g>
+
+    <!-- Retículo endoplasmático -->
+    <g class="org-btn" onclick="show('re')">
+      <ellipse cx="170" cy="118" rx="34" ry="18" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+      <text font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#0C447C" x="170" y="114" text-anchor="middle" dominant-baseline="central">Ret. endo.</text>
+      <text font-family="-apple-system,sans-serif" font-size="9" fill="#0C447C" x="170" y="128" text-anchor="middle">procesamiento</text>
+    </g>
+
+    <!-- Ribosomas -->
+    <g class="org-btn" onclick="show('ribo')">
+      <circle cx="400" cy="192" r="10" fill="#F5C4B3" stroke="#993C1D" stroke-width="1"/>
+      <circle cx="358" cy="210" r="8"  fill="#F5C4B3" stroke="#993C1D" stroke-width="1"/>
+      <circle cx="428" cy="182" r="9"  fill="#F5C4B3" stroke="#993C1D" stroke-width="1"/>
+      <text font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#712B13" x="395" y="234" text-anchor="middle">Ribosomas</text>
+    </g>
+
+    <!-- Membrana (borde clicable) -->
+    <ellipse class="org-btn" cx="300" cy="150" rx="255" ry="130" fill="none" stroke="#1D9E75" stroke-width="3" onclick="show('membrana')" style="cursor:pointer"/>
+    <text font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="#085041" x="534" y="158" text-anchor="middle" pointer-events="none">Membrana</text>
+    <text font-family="-apple-system,sans-serif" font-size="10" fill="#085041" x="534" y="171" text-anchor="middle" pointer-events="none">plasmática</text>
+  </svg>
+
+  <p class="hint">Haz clic en un organelo o en las pestañas de arriba</p>
+
+  <!-- Paneles de contenido -->
+  <div id="panel-membrana" class="panel active">
+    <p class="panel-title">Membrana plasmática — el sistema de integración social</p>
+    <p class="panel-sub">Controla qué entra y qué sale de la célula. En el migrante, representa las instituciones, leyes y actitudes sociales que regulan su acceso al país.</p>
+    <div class="col2">
+      <div class="fav-box">
+        <strong>Entorno favorable</strong>
+        <p>La membrana es permeable a nutrientes: hay leyes de validación de títulos ágiles, acceso a servicios de salud y redes de apoyo. El sistema "deja pasar" lo que la persona necesita para desarrollarse.</p>
+      </div>
+      <div class="host-box">
+        <strong>Entorno hostil — barrera discriminatoria</strong>
+        <p>La membrana bloquea el ingreso: discriminación laboral, trámites imposibles y barreras administrativas actúan como canales cerrados. Las oportunidades no llegan al interior de la célula aunque existan afuera.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-nucleo" class="panel">
+    <p class="panel-title">Núcleo — la identidad profesional y educativa</p>
+    <p class="panel-sub">Contiene el ADN: el manual completo de instrucciones de la célula. En el migrante, representa sus años de formación, su título universitario y su experiencia acumulada.</p>
+    <div class="col2">
+      <div class="fav-box">
+        <strong>Entorno favorable</strong>
+        <p>El ADN se transcribe correctamente: el título es reconocido, la experiencia es valorada y la persona puede ejercer su profesión. Su identidad intelectual se traduce en acción real.</p>
+      </div>
+      <div class="host-box">
+        <strong>Entorno hostil — título sin validez</strong>
+        <p>El núcleo existe pero no puede expresarse: el 31,8% de migrantes completó educación superior, pero el sistema no reconoce sus credenciales. El ADN está ahí, pero nadie lo lee. La información no sale del núcleo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-mito" class="panel">
+    <p class="panel-title">Mitocondria — la capacidad de generar bienestar propio</p>
+    <p class="panel-sub">Produce ATP, la energía que la célula necesita para todo. En el migrante, representa el empleo de calidad: fuente de ingresos, estabilidad y salud mental.</p>
+    <div class="col2">
+      <div class="fav-box">
+        <strong>Entorno favorable</strong>
+        <p>La mitocondria funciona a pleno rendimiento: empleo formal, bien remunerado y acorde a los estudios. La persona genera energía suficiente para vivir con dignidad, ahorrar y contribuir a la sociedad.</p>
+      </div>
+      <div class="host-box">
+        <strong>Entorno hostil — mitocondria bloqueada</strong>
+        <p>Solo el 27,6% de migrantes ocupa empleos calificados, frente al 43,1% de chilenos. La mitocondria produce energía mínima de supervivencia: trabajos elementales que no aprovechan el potencial, generando frustración y estrés crónico.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-ribo" class="panel">
+    <p class="panel-title">Ribosomas — las habilidades puestas en práctica</p>
+    <p class="panel-sub">Traducen el mensaje del ADN en proteínas funcionales. En el migrante, son las habilidades concretas: idioma, competencias técnicas, capacidad de trabajo.</p>
+    <div class="col2">
+      <div class="fav-box">
+        <strong>Entorno favorable</strong>
+        <p>Los ribosomas producen proteínas útiles: las habilidades del migrante son reconocidas y aplicadas. Un médico ejerce medicina, un ingeniero diseña, una maestra enseña. La producción celular es de alta calidad.</p>
+      </div>
+      <div class="host-box">
+        <strong>Entorno hostil — síntesis interrumpida</strong>
+        <p>Los ribosomas funcionan, pero producen "proteínas de emergencia": el 49,7% de migrantes trabaja en ventas, servicios u ocupaciones elementales. Las habilidades existen pero el entorno hostil redirige su uso hacia tareas que no las aprovechan.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-re" class="panel">
+    <p class="panel-title">Retículo endoplasmático — las redes de apoyo y adaptación</p>
+    <p class="panel-sub">Sistema de transporte interno que mueve y procesa moléculas dentro de la célula. En el migrante, representa las redes sociales, familiares e institucionales que facilitan su adaptación.</p>
+    <div class="col2">
+      <div class="fav-box">
+        <strong>Entorno favorable</strong>
+        <p>El retículo fluye sin obstáculos: hay comunidades migrantes organizadas, instituciones de apoyo, orientación legal y vínculos con la sociedad de acogida. La información y los recursos circulan con fluidez.</p>
+      </div>
+      <div class="host-box">
+        <strong>Entorno hostil — red colapsada</strong>
+        <p>El retículo se colapsa: la discriminación (35,4% en migrantes vs 16,1% en chilenos) destruye vínculos sociales. El aislamiento corta el flujo interno. Sin redes funcionales, la célula no puede procesar ni distribuir lo que necesita para sobrevivir.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="source">Datos: Reporte SERMIG 2026 · Informe brecha educativa-laboral población migrante en Chile</p>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('sel'));
+    document.getElementById('panel-' + id).classList.add('active');
+    const map = { membrana: 0, nucleo: 1, mito: 2, ribo: 3, re: 4 };
+    document.querySelectorAll('.tab')[map[id]].classList.add('sel');
+  }
+</script>
+</body>
+</html>
